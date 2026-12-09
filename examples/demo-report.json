@@ -1,0 +1,56 @@
+{
+  "netuid": 999,
+  "block": 0,
+  "concentration": {
+    "incentive_gini": 0.5121,
+    "incentive_hhi": 0.0344,
+    "incentive_top5_share": 0.2529,
+    "emission_top5_share": 0.2529,
+    "earning_neurons": 54,
+    "total_neurons": 64
+  },
+  "validators_checked": 10,
+  "similar_pairs": [
+    {
+      "a": 7,
+      "b": 8,
+      "cosine": 1.0,
+      "jaccard_top10": 1.0
+    }
+  ],
+  "clusters": [],
+  "divergences": [],
+  "findings": [
+    {
+      "severity": "high",
+      "code": "SELF_WEIGHTING",
+      "message": "Validator 0 assigns 20.0% of its weight to its own uid.",
+      "evidence": {
+        "uid": 0,
+        "self_weight": 0.2
+      }
+    },
+    {
+      "severity": "medium",
+      "code": "INACTIVE_VALIDATOR",
+      "message": "Validator 9 holds >2% of validator stake but set no weights in this snapshot.",
+      "evidence": {
+        "uid": 9,
+        "stake_share": 0.0495
+      }
+    },
+    {
+      "severity": "high",
+      "code": "NEAR_IDENTICAL_WEIGHTS",
+      "message": "Validators 7 and 8 have near-identical weight vectors (cosine 1.000); possible weight-copying or a shared scoring service \u2014 verify before accusing.",
+      "evidence": {
+        "a": 7,
+        "b": 8,
+        "cosine": 1.0
+      }
+    }
+  ],
+  "risk_score": 60,
+  "verdict": "review urgently",
+  "note": "Flags are statistical signals for human review, not proof of misconduct. Shared scoring services and payout lag can produce the same patterns legitimately."
+}

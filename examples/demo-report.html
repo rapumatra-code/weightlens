@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>WeightLens audit — subnet 999</title>
+<style>body{font-family:system-ui,sans-serif;max-width:900px;margin:2rem auto;
+padding:0 1rem;color:#1a1a1a}table{border-collapse:collapse;width:100%}
+td,th{border:1px solid #ccc;padding:.45rem .6rem;text-align:left;font-size:.92rem}
+.score{font-size:2.6rem;font-weight:800}.warn{background:#fff3cd;padding:.6rem}
+.cards{display:flex;gap:1rem;flex-wrap:wrap}.card{border:1px solid #ddd;
+border-radius:8px;padding:.8rem 1rem;min-width:150px}</style></head><body>
+<h1>WeightLens — incentive audit</h1><p class="warn">SYNTHETIC demo data — not real chain data.</p>
+<p>Subnet (netuid): <b>999</b> ·
+Block: <b>0</b> ·
+Validators checked: <b>10</b></p>
+<p class="score">60/100</p>
+<p><b>Verdict:</b> review urgently</p>
+<div class="cards">
+<div class="card">Incentive Gini<br><b>0.5121</b></div>
+<div class="card">Incentive HHI<br><b>0.0344</b></div>
+<div class="card">Top-5 incentive share<br><b>25.3%</b></div>
+<div class="card">Earning neurons<br><b>54/64</b></div>
+</div>
+<h2>Findings</h2>
+<table><tr><th>Severity</th><th>Code</th><th>Explanation</th></tr><tr><td style="color:#c0392b;font-weight:700">HIGH</td><td>SELF_WEIGHTING</td><td>Validator 0 assigns 20.0% of its weight to its own uid.</td></tr><tr><td style="color:#d4850a;font-weight:700">MEDIUM</td><td>INACTIVE_VALIDATOR</td><td>Validator 9 holds &gt;2% of validator stake but set no weights in this snapshot.</td></tr><tr><td style="color:#c0392b;font-weight:700">HIGH</td><td>NEAR_IDENTICAL_WEIGHTS</td><td>Validators 7 and 8 have near-identical weight vectors (cosine 1.000); possible weight-copying or a shared scoring service — verify before accusing.</td></tr></table>
+<h2>Similar validator pairs (cosine &ge; 0.90)</h2>
+<table><tr><th>Validator A</th><th>Validator B</th><th>Cosine</th>
+<th>Jaccard top-10</th></tr><tr><td>7</td><td>8</td><td>1.0</td><td>1.0</td></tr></table>
+<p><i>Flags are statistical signals for human review, not proof of misconduct. Shared scoring services and payout lag can produce the same patterns legitimately.</i></p>
+</body></html>
